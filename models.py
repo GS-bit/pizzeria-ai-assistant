@@ -72,8 +72,8 @@ class Customer(Base):
     __tablename__ = "customers"
 
     customer_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    name: Mapped[str] = mapped_column(String(128), nullable=False)
-    phone: Mapped[str] = mapped_column(String(32), unique=True, nullable=False)
+    name: Mapped[str] = mapped_column(String(128), nullable=True)
+    phone: Mapped[str] = mapped_column(String(32), unique=True, nullable=True)
     delivery_location: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
     orders: Mapped[List["Order"]] = relationship(back_populates="customer")
