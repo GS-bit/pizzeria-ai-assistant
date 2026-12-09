@@ -29,6 +29,22 @@ def create_order_from_cart(customer_id: int) -> dict:
                 "message": f"Customer {customer_id} was not found.",
             }
 
+        missing_fields = []
+        if not (customer.name and customer.name.strip()):
+            missing_fields.append("name")
+        if not (customer.delivery_location and customer.delivery_location.strip()):
+            missing_fields.append("delivery_location")
+
+        if missing_fields:
+            return {
+                "success": False,
+                "message": (
+                    "Cannot create order yet. Missing customer info: "
+                    + ", ".join(missing_fields)
+                    + "."
+                ),
+            }
+
         cart_items = db.scalars(
             select(models.Cart).where(models.Cart.customer_id == customer_id),
         ).all()
