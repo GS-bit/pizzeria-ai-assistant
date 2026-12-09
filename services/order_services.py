@@ -70,7 +70,7 @@ def update_order_status(order_id: int, new_status: str) -> dict:
 
     Args:
         order_id (int): The ID of the order to update.
-        new_status (str): Target status value ("PENDING", "PREPARING", "OUT FOR DELIVERY" or "DELIVERED").
+        new_status (str): Target status value ("PENDING", "PREPARING", "PREPARED", "OUT FOR DELIVERY" or "DELIVERED").
 
     Returns:
         dict: Result summary of the status update.
@@ -79,6 +79,7 @@ def update_order_status(order_id: int, new_status: str) -> dict:
     valid_order_statuses = (
         "PENDING",
         "PREPARING",
+        "PREPARED",
         "OUT FOR DELIVERY",
         "DELIVERED",
     )

@@ -128,7 +128,7 @@ class Order(Base):
     timestamp: Mapped[datetime] = mapped_column(
         DateTime, default=lambda: datetime.now(timezone.utc), nullable=False
     )
-    # Possible status: "PENDING", "PREPARING", "OUT FOR DELIVERY", "DELIVERED"
+    # Possible status: "PENDING", "PREPARING", "PREPARED", "OUT FOR DELIVERY", "DELIVERED"
     status: Mapped[str] = mapped_column(String(32), default="PENDING", nullable=False)
     
     # These attributes can begin as None until a delivery driver or cook takes the order:

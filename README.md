@@ -71,7 +71,7 @@ The system shows the delivery driver the ideal sequence of deliveries, consideri
 
 #### 📩&nbsp;&nbsp;Browsing the orders, but with a smart restriction:
 
-As well as delivery drivers, cooks can also check active orders in the system, but the program is interested in showing them only orders that require preparation. So, for example, if a customer orders only a 500 mL soda that is in a freezer, the cooks won't know it. In the orders received by a cook, it is possible to retrieve these information: a unique ID, the customer's name, the kinds of products to prepare, the delivery location, the timestamp and the status ("PENDING", "PREPARING", "OUT FOR DELIVERY", "DELIVERED").
+As well as delivery drivers, cooks can also check active orders in the system, but the program is interested in showing them only orders that require preparation. So, for example, if a customer orders only a 500 mL soda that is in a freezer, the cooks won't know it. In the orders received by a cook, it is possible to retrieve these information: a unique ID, the customer's name, the kinds of products to prepare, the delivery location, the timestamp and the status ("PENDING", "PREPARING", "PREPARED", "OUT FOR DELIVERY", "DELIVERED").
 
 
 #### 🛵&nbsp;&nbsp;Contacting the delivery drivers:
