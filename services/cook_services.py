@@ -9,6 +9,32 @@ import models
 from services import order_services
 
 
+def get_cook_by_phone(cook_phone: str) -> dict:
+    """
+    Retrieve cook information from the database.
+
+    Args:
+        cook_phone (str): Cook's phone.
+
+    Returns:
+        dict: Cook information.
+    """
+
+    with SessionLocal() as db:
+        cook = db.scalar(
+            select(models.Cook).where(models.Cook.phone == cook_phone)
+        )
+        if cook is None:
+            return {}
+
+        return {
+            "cook_id": cook.cook_id,
+            "name": cook.name,
+            "phone": cook.phone,
+            "available": cook.available,
+        }
+    
+
 def get_available_orders() -> list[dict]:
     """
     Retrieve all available orders for cooks from the database.
