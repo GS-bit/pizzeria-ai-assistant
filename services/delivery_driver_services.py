@@ -7,7 +7,7 @@ from sqlalchemy.orm import selectinload
 
 from database import SessionLocal
 import models
-from services import order_services
+from services import location_services, order_services
 
 # ============================================
 # Function for delivery driver identification:
@@ -45,8 +45,8 @@ def get_driver_by_phone(delivery_driver_phone: str) -> dict:
 def get_available_orders() -> list[dict]:
     """
     Retrieve orders that are ready to be taken by a delivery driver:
-    -   Status is 'PREPARED' and no driver is assigned; OR
-    -   Status is 'PENDING', no driver is assigned, and no item requires preparation.
+        - Status is 'PREPARED' and no driver is assigned; OR
+        - Status is 'PENDING', no driver is assigned, and no item requires preparation.
 
     Returns:
         list[dict]: A list of dictionaries representing each available order.
@@ -148,6 +148,48 @@ def get_driver_orders(delivery_driver_id: int) -> list[dict]:
             )
 
         return assigned_orders
+    
+
+def get_smart_delivery_priority(delivery_driver_id: int) -> dict:
+    """
+    Retrieve the recommended delivery sequence (from first stop to last) for a
+    delivery driver's active ('OUT FOR DELIVERY') orders, considering travel time
+    and each order's creation timestamp.
+
+    Args:
+        delivery_driver_id (int): The delivery driver's ID.
+
+    Returns:
+        dict: Result containing the ordered list of deliveries.
+    """
+
+    with SessionLocal() as db:
+        delivery_driver = db.scalar(
+            select(models.DeliveryDriver).where(
+                models.DeliveryDriver.delivery_driver_id == delivery_driver_id
+            )
+        )
+        if delivery_driver is None:
+            return {
+                "success": False,
+                "message": f"Delivery driver {delivery_driver_id} was not found.",
+            }
+
+    driver_orders = get_driver_orders(delivery_driver_id)
+    active_deliveries = [
+        order for order in driver_orders if order["status"] == "OUT FOR DELIVERY"
+    ]
+
+    if not active_deliveries:
+        return {
+            "success": False,
+            "message": (
+                f"Delivery driver {delivery_driver_id} has no orders currently "
+                f"in 'OUT FOR DELIVERY' status."
+            ),
+        }
+
+    return location_services.sort_deliveries(active_deliveries)
 
 # ===================================================
 # Functions for setting responsible delivery drivers:
