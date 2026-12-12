@@ -133,3 +133,48 @@ def set_delivery_location(customer_id: int, location: str) -> dict:
             "success": True,
             "message": "Delivery location updated successfully.",
         }
+
+
+def submit_feedback(message: str, feedback_type: str) -> dict:
+    """
+    Submit an anonymous customer feedback (suggestion or complaint) to the database.
+
+    Args:
+        message (str): The content of the customer's suggestion or complaint.
+        feedback_type (str): The type of feedback. Must be 'Suggestion' or 'Complaint'.
+
+    Returns:
+        dict: Result summary of the operation.
+    """
+
+    cleaned_message = message.strip()
+    if not cleaned_message:
+        return {
+            "success": False,
+            "message": "Feedback message cannot be empty.",
+        }
+
+    valid_types = {
+        "suggestion": "Suggestion",
+        "complaint": "Complaint",
+    }
+    normalized_type = valid_types.get(feedback_type.strip().lower())
+    if normalized_type is None:
+        return {
+            "success": False,
+            "message": "Invalid feedback type. Must be 'Suggestion' or 'Complaint'.",
+        }
+
+    with SessionLocal() as db:
+        feedback = models.Feedback(
+            message=cleaned_message,
+            type=normalized_type,
+        )
+        db.add(feedback)
+        db.commit()
+        db.refresh(feedback)
+
+        return {
+            "success": True,
+            "message": f"Anonymous {normalized_type.lower()} submitted successfully.",
+        }
